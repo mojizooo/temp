@@ -1,0 +1,58 @@
+{
+  "version": "0.1.0",
+  "agents": {
+    "chair": {"enabled": true, "prompt_template": "prompts/chair_v1.md", "model_profile": "strong_reasoning", "weight": 1.0, "tools": ["blackboard_tool", "event_store_tool"], "skills": ["meeting_merge", "user_communication"]},
+    "chemical_pi": {"enabled": true, "prompt_template": "prompts/chemical_pi_v1.md", "weight": 0.95, "tools": ["knowledge_file_tool", "unit_policy_tool"], "skills": ["chemical_constraint_mapping", "cie_target_reasoning"]},
+    "spectral_modeling": {"enabled": true, "prompt_template": "prompts/spectral_modeling_v1.md", "weight": 0.95, "tools": ["spectrum_math_tool", "optimizer_tool", "real_data_adapter"], "skills": ["uv_vis_processing", "mixture_formula_search", "polarization_condition_handling"]},
+    "experiment_strategist": {"enabled": true, "prompt_template": "prompts/experiment_strategist_v1.md", "weight": 0.9, "tools": ["schema_negotiator_tool", "experiment_matrix_builder"], "skills": ["minimal_experiment_matrix", "data_schema_design"]},
+    "data_engineering": {"enabled": true, "prompt_template": "prompts/data_engineering_v1.md", "weight": 0.9, "tools": ["file_discovery_tool", "csv_json_validator", "real_data_adapter", "sandbox_runner"], "skills": ["uv_vis_processing", "script_plan_design"]},
+    "critic": {"enabled": true, "prompt_template": "prompts/critic_v1.md", "veto_enabled": true, "weight": 1.0, "tools": ["artifact_tool", "event_store_tool"], "skills": ["risk_review", "reproducibility_check"]},
+    "memory_evolution": {"enabled": true, "prompt_template": "prompts/memory_evolution_v1.md", "weight": 0.85, "tools": ["memory_tool", "genome_tool", "knowledge_file_tool"], "skills": ["case_reflection", "genome_mutation_design"]}
+  },
+  "council": {
+    "max_rounds": 3,
+    "voting_policy": "weighted_vote",
+    "blocking_critique_required": true,
+    "proposal_confidence_floor": 0.45,
+    "decision_score_threshold": 0.62,
+    "critic_veto_threshold": "high"
+  },
+  "tools": {
+    "mixture_optimizer": {"algorithm_priority": ["grid_search", "least_squares"], "top_k": 8, "grid_step": 0.05},
+    "csv_json_validator": {"required_columns": ["dye_id", "concentration_mg_ml", "wavelength_nm", "absorbance"]},
+    "rag_retriever": {"top_k": 8, "min_score": 0.05},
+    "sandbox_runner": {"timeout_seconds": 10, "script_plan_required": true}
+  },
+  "general_tools": {
+    "file_discovery_tool": {"enabled": true},
+    "natural_language_intake_tool": {"enabled": true},
+    "communication_folder_tool": {"enabled": true},
+    "knowledge_file_tool": {"enabled": true},
+    "real_data_adapter": {"enabled": true}
+  },
+  "skills": {
+    "experiment_matrix": {
+      "default_wavelength_range_nm": [380, 700],
+      "default_wavelength_step_nm": 20,
+      "default_concentration_range_mg_ml": [0.1, 0.9],
+      "default_step_mg_ml": 0.1,
+      "default_polarization_angles_deg": [0, 45, 90]
+    }
+  },
+  "memory": {
+    "retrieval_top_k": 8,
+    "episodic_weight": 0.4,
+    "procedural_weight": 0.3,
+    "semantic_weight": 0.15,
+    "reflective_weight": 0.15,
+    "write_reflection_each_phase": true
+  },
+  "evolution": {
+    "min_cases_for_mutation": 1,
+    "replay_required": true,
+    "auto_promote_threshold": 0.82,
+    "allow_code_patch": false,
+    "mutation_batch_size": 3,
+    "rollback_enabled": true
+  }
+}

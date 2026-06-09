@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.test_runs/
+.venv/
+.env
+.conda-env/
+cases/*
+!cases/.gitkeep
+memories/*
+!memories/.gitkeep
+genomes/*
+!genomes/.gitkeep
+.plan/
+plan/

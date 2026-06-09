@@ -1,0 +1,8 @@
+{
+  "sandbox": {
+    "network": "disabled",
+    "allowed_imports": ["csv", "json", "math", "statistics", "pathlib", "sys"],
+    "deny_calls": ["open_socket", "subprocess", "os.system", "shutil.rmtree"],
+    "path_scope": "case_artifacts"
+  }
+}
